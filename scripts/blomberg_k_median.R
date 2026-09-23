@@ -42,10 +42,7 @@ for (pred in sig_preds) {
     k_result <- phylosignal(d_ordered, pruned)
     k_results <- rbind(k_results, data.frame(
       predictor = pred, K = round(k_result$K, 4), p_value = round(k_result$PIC.variance.P, 4), sig = k_result$PIC.variance.P < 0.05,
-      interpretation = ifelse(
-        k_result$PIC.variance.P >= 0.05,
-        "no phylogenetic signal — Wilcoxon justified",
-        "phylogenetic signal detected — run permutation test on median"
+      interpretation = ifelse(k_result$PIC.variance.P >= 0.05, "no phylogenetic signal — Wilcoxon justified", "phylogenetic signal detected — run permutation test on median"
       )
     ))
   }, error = function(e) {

@@ -102,15 +102,15 @@ make_long <- function(df, triplet) {
 fit_joint_gam <- function(df_long) {
   gam(
     y ~ dtype
-    + s(water_temp, k = 5,  by = dtype)
-    + s(specific_conductivity, k = 5,  by = dtype)
-    + s(salinity, k = 5,  by = dtype)
-    + s(total_nitrogen, k = 5,  by = dtype)
-    + s(total_phosphorus, k = 5,  by = dtype)
-    + s(doc, k = 5,  by = dtype)
-    + s(secchi_depth, k = 5,  by = dtype)
-    + s(ph, k = 5,  by = dtype)
-    + s(dissolved_oxygen, k = 5,  by = dtype)
+    + s(water_temp, k = 5, by = dtype)
+    + s(specific_conductivity, k = 5, by = dtype)
+    + s(salinity, k = 5, by = dtype)
+    + s(total_nitrogen, k = 5, by = dtype)
+    + s(total_phosphorus, k = 5, by = dtype)
+    + s(doc, k = 5, by = dtype)
+    + s(secchi_depth, k = 5, by = dtype)
+    + s(ph, k = 5, by = dtype)
+    + s(dissolved_oxygen, k = 5, by = dtype)
     + s(day_of_year, k = 12, bs = "cc", by = dtype)
     + s(days, k = 10, bs = "tp", by = dtype),
     data = df_long, method = "REML"
@@ -164,14 +164,9 @@ extract_sensitivity <- function(m_joint, asv_id) {
       }
 
       d <- tryCatch(
-        gratia::derivatives(m_joint, select = candidate, type = "central",
-                            interval = "simultaneous", unconditional = TRUE),
-        error   = function(e) {
-          message(sprintf("  derivatives() error %s|%s|%s: %s",
-                          asv_id, pred, dt, conditionMessage(e))); NULL },
-        warning = function(w) {
-          message(sprintf("  derivatives() warning %s|%s|%s: %s",
-                          asv_id, pred, dt, conditionMessage(w))); NULL }
+        gratia::derivatives(m_joint, select = candidate, type = "central", interval = "simultaneous", unconditional = TRUE),
+        error = function(e) {message(sprintf("  derivatives() error %s|%s|%s: %s", asv_id, pred, dt, conditionMessage(e))); NULL },
+        warning = function(w) {message(sprintf("  derivatives() warning %s|%s|%s: %s", asv_id, pred, dt, conditionMessage(w))); NULL }
       )
       if (is.null(d) || nrow(d) == 0) next
 
@@ -210,13 +205,8 @@ extract_derivative_curves <- function(m_joint, asv_id) {
       d <- tryCatch(
         gratia::derivatives(m_joint, select = candidate, type = "central",
                             interval = "simultaneous", unconditional = TRUE),
-        error   = function(e) {
-          message(sprintf("  deriv_curves error %s|%s|%s: %s",
-                          asv_id, pred, dt, conditionMessage(e))); NULL },
-        warning = function(w) NULL
-      )
+        error   = function(e) {message(sprintf("  deriv_curves error %s|%s|%s: %s", asv_id, pred, dt, conditionMessage(e))); NULL }, warning = function(w) NULL)
       if (is.null(d) || nrow(d) == 0) next
-
       # Identify x-column — predictor name appears as column in gratia output
       x_col <- intersect(all_predictors, colnames(d))
       if (length(x_col) == 0) next
@@ -226,7 +216,8 @@ extract_derivative_curves <- function(m_joint, asv_id) {
         dtype = dt,
         predictor = pred,
         x_value = d[[x_col[1]]],
-        derivative = d$.derivative,   # signed — NOT abs value
+        # signed — NOT abs value
+        derivative = d$.derivative,
         lower_ci = d$.lower_ci,
         upper_ci = d$.upper_ci
       )
@@ -253,11 +244,7 @@ extract_diff_smooth_curves <- function(m_joint, asv_id) {
       d <- tryCatch(
         gratia::difference_smooths(m_joint, smooth = smooth_term, levels = pair,
                                    ci_level = 0.95, unconditional = TRUE),
-        error = function(e) {
-          message(sprintf("  diff_smooth error %s|%s|%s vs %s: %s",
-                          asv_id, pred, pair[1], pair[2], conditionMessage(e)))
-          NULL }
-      )
+        error = function(e) {message(sprintf("  diff_smooth error %s|%s|%s vs %s: %s", asv_id, pred, pair[1], pair[2], conditionMessage(e))) NULL })
       if (is.null(d) || nrow(d) == 0) next
 
       d <- d[d$.level_1 == pair[1] & d$.level_2 == pair[2], ]
@@ -268,13 +255,11 @@ extract_diff_smooth_curves <- function(m_joint, asv_id) {
       col_upper <- find_col(d, c(".upper_ci", "upper"))
 
       if (any(is.na(c(col_diff, col_lower, col_upper)))) {
-        message(sprintf("  Cannot map diff/lower/upper for %s|%s. Columns: %s",
-                        asv_id, pred, paste(colnames(d), collapse = ", ")))
+        message(sprintf("  Cannot map diff/lower/upper for %s|%s. Columns: %s", asv_id, pred, paste(colnames(d), collapse = ", ")))
         next
       }
 
-      known_non_x <- c(col_diff, col_lower, col_upper,
-                       ".smooth", ".by", ".level_1", ".level_2", ".se")
+      known_non_x <- c(col_diff, col_lower, col_upper, ".smooth", ".by", ".level_1", ".level_2", ".se")
       x_col <- intersect(all_predictors, colnames(d))
       if (length(x_col) == 0) {
         leftover <- setdiff(colnames(d), known_non_x)
@@ -329,8 +314,7 @@ extract_diagnostics <- function(m_joint, asv_id) {
       paste(rownames(kchk)[kchk$p.value < 0.05 & kchk[["k-index"]] < 1],
             collapse = "; ") else ""
 
-    conc <- tryCatch(mgcv::concurvity(m_joint, full = TRUE),
-                     error = function(e) NULL)
+    conc <- tryCatch(mgcv::concurvity(m_joint, full = TRUE), error = function(e) NULL)
     max_concurvity<- if (!is.null(conc))
       round(max(conc["worst", ], na.rm = TRUE), 3) else NA
     conc_high_terms <- if (!is.null(conc)) {
@@ -390,23 +374,18 @@ if (!is.null(test_long))
   cat("  OK — rows:", nrow(test_long), "| dtype levels:", levels(test_long$dtype), "\n")
 
 cat("\nTesting fit_joint_gam on ASV_001...\n")
-test_gam <- tryCatch(fit_joint_gam(test_long),
-                     error   = function(e) { cat("GAM error:",   conditionMessage(e), "\n"); NULL },
-                     warning = function(w) { cat("GAM warning:", conditionMessage(w), "\n"); NULL })
+test_gam <- tryCatch(fit_joint_gam(test_long), error   = function(e) { cat("GAM error:",   conditionMessage(e), "\n"); NULL }, warning = function(w) { cat("GAM warning:", conditionMessage(w), "\n"); NULL })
 if (!is.null(test_gam))
   cat("  OK — deviance explained:", round(summary(test_gam)$dev.expl * 100, 1), "%\n")
 
-test_diff <- gratia::difference_smooths(test_gam, smooth = "s(water_temp)",
-                                        levels = c("dna","rna"), ci_level = 0.95)
+test_diff <- gratia::difference_smooths(test_gam, smooth = "s(water_temp)", levels = c("dna","rna"), ci_level = 0.95)
 cat("Columns returned by difference_smooths():\n"); print(colnames(test_diff))
 cat("\nHead:\n"); print(head(test_diff, 3))
 
 if (!is.null(test_gam)) {
   cat("\nTesting derivatives() on ASV_001 / water_temp / dna...\n")
   test_deriv <- tryCatch(
-    gratia::derivatives(test_gam, select = "s(water_temp):dtypedna",
-                        type = "central", interval = "simultaneous",
-                        unconditional = TRUE),
+    gratia::derivatives(test_gam, select = "s(water_temp):dtypedna", type = "central", interval = "simultaneous", unconditional = TRUE),
     error   = function(e) { cat("derivatives() error:",   conditionMessage(e), "\n"); NULL },
     warning = function(w) { cat("derivatives() warning:", conditionMessage(w), "\n"); NULL }
   )
@@ -437,13 +416,12 @@ for (i in seq_along(triplets)) {
       omnibus = extract_omnibus(m_joint, m_constrained, asv_id),
       sensitiv = extract_sensitivity(m_joint, asv_id),
       curves = extract_diff_smooth_curves(m_joint, asv_id),
-      derivs = extract_derivative_curves(m_joint, asv_id),   # NEW
+      derivs = extract_derivative_curves(m_joint, asv_id),
       diag = extract_diagnostics(m_joint, asv_id)
     )
   },
   error = function(e) {
-    message(sprintf("  ERROR [%s]: %s\n  Call: %s", asv_id, conditionMessage(e),
-                    deparse(conditionCall(e))))
+    message(sprintf("  ERROR [%s]: %s\n  Call: %s", asv_id, conditionMessage(e), deparse(conditionCall(e))))
     NULL
   },
   warning = function(w) {
@@ -462,8 +440,7 @@ for (i in seq_along(triplets)) {
   }
 }
 
-cat(sprintf("\nCompleted: %d/%d  |  Failed: %d\n",
-            n_triplets - length(failed), n_triplets, length(failed)))
+cat(sprintf("\nCompleted: %d/%d  |  Failed: %d\n", n_triplets - length(failed), n_triplets, length(failed)))
 if (length(failed) > 0)
   cat("Failed ASVs:", paste(failed, collapse = ", "), "\n")
 
@@ -473,7 +450,6 @@ curves_all <- bind_rows(all_curves)
 derivs_all <- bind_rows(all_derivs)   # NEW
 diff_summary <- summarise_diff_smooth(curves_all)
 diag_all <- bind_rows(all_diag)
-
 
 # BH-FDR correction
 omnibus_all <- omnibus_all %>%
@@ -494,9 +470,7 @@ sensitivity_summary <- sensitiv_all %>%
     grand_sd = sd(mean_abs_deriv,   na.rm = TRUE),
     ci_lower = grand_mean - 1.96 * grand_se,
     ci_upper = grand_mean + 1.96 * grand_se,
-    I2 = pmax(0, pmin(100,
-      100 * (grand_sd^2 - mean(sd_abs_deriv^2 / n_points, na.rm = TRUE)) /
-        grand_sd^2)),
+    I2 = pmax(0, pmin(100, 100 * (grand_sd^2 - mean(sd_abs_deriv^2 / n_points, na.rm = TRUE)) / grand_sd^2)),
     mean_prop_sig = mean(prop_sig_region, na.rm = TRUE),
     .groups = "drop"
   ) %>%
@@ -515,9 +489,7 @@ diff_consistency <- diff_summary %>%
 
 # Diagnostic summary
 cat("\n=== Diagnostic summary ===\n")
-print(diag_all[, c("asv_id","dev_expl_pct","max_concurvity",
-                   "n_k_fail","n_near_zero_edf","any_flag")],
-      row.names = FALSE)
+print(diag_all[, c("asv_id","dev_expl_pct","max_concurvity", "n_k_fail","n_near_zero_edf","any_flag")], row.names = FALSE)
 
 n_flagged <- sum(diag_all$any_flag, na.rm = TRUE)
 cat(sprintf("\n%d / %d models flagged (k-fail, concurvity > 0.8, or dev.expl < 20%%)\n",
@@ -527,10 +499,7 @@ if (n_flagged > 0) {
   cat("\nFlagged models:\n")
   flagged <- diag_all[diag_all$any_flag, ]
   for (j in seq_len(nrow(flagged))) {
-    cat(sprintf("  %s: dev=%.1f%%  concurv=%.3f  k_fail=%d  near_zero=%d\n",
-                flagged$asv_id[j], flagged$dev_expl_pct[j],
-                flagged$max_concurvity[j], flagged$n_k_fail[j],
-                flagged$n_near_zero_edf[j]))
+    cat(sprintf("  %s: dev=%.1f%%  concurv=%.3f  k_fail=%d  near_zero=%d\n", flagged$asv_id[j], flagged$dev_expl_pct[j], flagged$max_concurvity[j], flagged$n_k_fail[j], flagged$n_near_zero_edf[j]))
     if (nchar(flagged$k_fail_terms[j])    > 0) cat("    k-fail:      ", flagged$k_fail_terms[j],    "\n")
     if (nchar(flagged$conc_high_terms[j]) > 0) cat("    concurvity:  ", flagged$conc_high_terms[j], "\n")
     if (nchar(flagged$near_zero_terms[j]) > 0) cat("    near-zero:   ", flagged$near_zero_terms[j], "\n")
@@ -550,10 +519,10 @@ write.csv(diag_all, file.path(OUTPUT_DIR, "07_gam_diagnostics.csv"), row.names =
 write.csv(derivs_all, file.path(OUTPUT_DIR, "08_derivative_curves.csv"), row.names = FALSE)  # NEW
 
 cat("\n--- Flat files saved to", OUTPUT_DIR, "---\n")
-cat("  01–07: unchanged\n")
-cat("  08_derivative_curves.csv — signed pointwise derivatives\n")
-cat("         columns: asv_id, dtype, predictor, x_value, derivative, lower_ci, upper_ci\n")
-cat("         used in Python for Option B: delta_{j,i}(x) = deriv_alt - deriv_rDNA\n")
+cat("01–07: unchanged\n")
+cat("08_derivative_curves.csv — signed pointwise derivatives\n")
+cat("columns: asv_id, dtype, predictor, x_value, derivative, lower_ci, upper_ci\n")
+cat("used in Python for Option B: delta_{j,i}(x) = deriv_alt - deriv_rDNA\n")
 
 sink(file.path(OUTPUT_DIR, "session_info.txt"))
 cat("Run:", format(Sys.time()), "\n\n")

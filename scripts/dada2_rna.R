@@ -3,16 +3,16 @@ cat("DADA2 version:", as.character(packageVersion("dada2")), "\n")
 
 # Paths
 path.fastq <- "/leonardo/home/userexternal/wshoemak/fastq"
-path.out   <- file.path(Sys.getenv("WORK"), "dada2", "RNA")
-path.meta  <- "/leonardo/home/userexternal/wshoemak/sra_metadata_annotated.csv"
-silva.tax  <- "/leonardo/home/userexternal/wshoemak/silva_nr99_v138.2_toGenus_trainset.fa.gz"
-silva.sp   <- "/leonardo/home/userexternal/wshoemak/silva_v138.2_assignSpecies.fa.gz"
+path.out <- file.path(Sys.getenv("WORK"), "dada2", "RNA")
+path.meta <- "/leonardo/home/userexternal/wshoemak/sra_metadata_annotated.csv"
+silva.tax <- "/leonardo/home/userexternal/wshoemak/silva_nr99_v138.2_toGenus_trainset.fa.gz"
+silva.sp  <- "/leonardo/home/userexternal/wshoemak/silva_v138.2_assignSpecies.fa.gz"
 
 dir.create(path.out, recursive = TRUE, showWarnings = FALSE)
 
 # Load metadata and get RNA samples
 meta_full <- read.csv(path.meta, header = TRUE)
-meta      <- meta_full[, c(1, ncol(meta_full))]
+meta <- meta_full[, c(1, ncol(meta_full))]
 colnames(meta) <- c("sample", "type")
 
 rna.samples <- meta$sample[meta$type == "RNA"]
@@ -25,9 +25,9 @@ dir.create(filt.dir, recursive = TRUE, showWarnings = FALSE)
 fnFs <- sort(file.path(path.fastq, paste0(rna.samples, "_1.fastq.gz")))
 fnRs <- sort(file.path(path.fastq, paste0(rna.samples, "_2.fastq.gz")))
 
-exists      <- file.exists(fnFs) & file.exists(fnRs)
-fnFs        <- fnFs[exists]
-fnRs        <- fnRs[exists]
+exists <- file.exists(fnFs) & file.exists(fnRs)
+fnFs <- fnFs[exists]
+fnRs <- fnRs[exists]
 sample.names <- rna.samples[exists]
 cat("Samples with both F and R files:", length(sample.names), "/", length(rna.samples), "\n")
 
@@ -44,12 +44,12 @@ names(filtFs) <- sample.names
 names(filtRs) <- sample.names
 
 out <- filterAndTrim(fnFs, filtFs, fnRs, filtRs,
-                     truncLen    = c(230, 200),
-                     maxN        = 0,
-                     maxEE       = c(2, 5),
-                     truncQ      = 2,
-                     rm.phix     = TRUE,
-                     compress    = TRUE,
+                     truncLen = c(230, 200),
+                     maxN = 0,
+                     maxEE = c(2, 5),
+                     truncQ = 2,
+                     rm.phix = TRUE,
+                     compress = TRUE,
                      multithread = TRUE)
 
 write.table(out, file.path(path.out, "filter_trim_summary.txt"), sep = "\t", quote = FALSE)
@@ -57,8 +57,8 @@ cat("Filter and trim done\n")
 print(head(out))
 
 # Drop samples with no reads after filtering
-filtFs      <- filtFs[file.exists(filtFs)]
-filtRs      <- filtRs[file.exists(filtRs)]
+filtFs <- filtFs[file.exists(filtFs)]
+filtRs <- filtRs[file.exists(filtRs)]
 sample.names <- names(filtFs)
 
 # Learn errors
@@ -112,6 +112,6 @@ write.table(taxa,
             file.path(path.out, "taxa_RNA.txt"),
             sep = "\t", row.names = TRUE, col.names = TRUE, quote = FALSE)
 saveRDS(seqtab.nochim, file.path(path.out, "seqtab_nochim_RNA.rds"))
-saveRDS(taxa,          file.path(path.out, "taxa_RNA.rds"))
+saveRDS(taxa, file.path(path.out, "taxa_RNA.rds"))
 
 cat("Done — outputs saved to", path.out, "\n")

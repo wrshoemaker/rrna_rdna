@@ -52,16 +52,12 @@ for (pred in sig_preds) {
     k_result <- phylosignal(d_ordered, pruned)
     
     results <- rbind(results, data.frame(
-      predictor      = pred,
-      K              = round(k_result$K, 4),
-      p_value        = round(k_result$PIC.variance.P, 4),
-      sig            = k_result$PIC.variance.P < 0.05,
+      predictor = pred, K = round(k_result$K, 4),
+      p_value = round(k_result$PIC.variance.P, 4), sig = k_result$PIC.variance.P < 0.05,
       interpretation = ifelse(
         k_result$PIC.variance.P >= 0.05,
         "no phylogenetic signal — Wilcoxon justified",
-        ifelse(k_result$K > 1,
-               "K > 1: stronger signal than Brownian — consider PGLS",
-               "K < 1: weaker signal than Brownian — consider PGLS")
+        ifelse(k_result$K > 1, "K > 1: stronger signal than Brownian — consider PGLS", "K < 1: weaker signal than Brownian — consider PGLS")
       )
     ))
     cat("OK\n")
@@ -77,21 +73,16 @@ for (pred in sig_preds) {
 sub_wt <- merged[merged$predictor == "water_temp", ]
 #d_wt <- setNames(sub_wt$diff, id_to_seq[sub_wt$asv_id])
 
-df_wt <- data.frame(
-  diff    = d_wt[pruned_wt$tip.label],
-  species = pruned_wt$tip.label,         # explicit species column
-  row.names = pruned_wt$tip.label
-)
 
+# explicit species column
+df_wt <- data.frame(diff    = d_wt[pruned_wt$tip.label], species = pruned_wt$tip.label, row.names = pruned_wt$tip.label)
 pruned_wt <- drop.tip(tree, setdiff(tree$tip.label, names(d_wt)))
 
 
-fit_pgls <- gls(diff ~ 1,
-                data        = df_wt,
-                correlation = corBrownian(phy   = pruned_wt,
-                                          form  = ~species),   # fix the warning
-                method      = "ML")
+fit_pgls <- gls(diff ~ 1, data = df_wt, correlation = corBrownian(phy   = pruned_wt, form  = ~species), method      = "ML")
 summary(fit_pgls)
+
+# fix the warning
 
 #df_wt <- data.frame(diff = d_wt[pruned_wt$tip.label], row.names = pruned_wt$tip.label)
 #fit_pgls <- gls(diff ~ 1, data = df_wt, correlation = corBrownian(phy = pruned_wt), method = "ML")

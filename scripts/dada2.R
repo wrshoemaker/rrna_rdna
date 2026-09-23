@@ -6,11 +6,11 @@ library(dada2); packageVersion("dada2")
 
 
 
-path.fastq   <- "/Users/wrshoemaker/GitHub/rrna_rdna/data/fastq"
-path.out     <- "/Users/wrshoemaker/GitHub/rrna_rdna/data/dada2"
-path.meta    <- "/Users/wrshoemaker/GitHub/rrna_rdna/data/sra_metadata_annotated.csv"
-silva.tax    <- "/Users/wrshoemaker/GitHub/aging_macroeco/data/silva_nr99_v138.2_toGenus_trainset.fa.gz"
-silva.sp     <- "/Users/wrshoemaker/GitHub/aging_macroeco/data/silva_v138.2_assignSpecies.fa.gz"
+path.fastq <- "/Users/wrshoemaker/GitHub/rrna_rdna/data/fastq"
+path.out <- "/Users/wrshoemaker/GitHub/rrna_rdna/data/dada2"
+path.meta <- "/Users/wrshoemaker/GitHub/rrna_rdna/data/sra_metadata_annotated.csv"
+silva.tax <- "/Users/wrshoemaker/GitHub/aging_macroeco/data/silva_nr99_v138.2_toGenus_trainset.fa.gz"
+silva.sp <- "/Users/wrshoemaker/GitHub/aging_macroeco/data/silva_v138.2_assignSpecies.fa.gz"
 
 dir.create(path.out, recursive = TRUE, showWarnings = FALSE)
 
