@@ -22,6 +22,9 @@ cat("RNA samples found in metadata:", length(rna.samples), "\n")
 filt.dir <- file.path(path.out, "filtered")
 dir.create(filt.dir, recursive = TRUE, showWarnings = FALSE)
 
+# Sort sample names so they stay aligned with the sorted file paths below.
+# (Previously only the paths were sorted, which mislabeled every sample.)
+rna.samples <- sort(rna.samples)
 fnFs <- sort(file.path(path.fastq, paste0(rna.samples, "_1.fastq.gz")))
 fnRs <- sort(file.path(path.fastq, paste0(rna.samples, "_2.fastq.gz")))
 

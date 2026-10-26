@@ -28,6 +28,9 @@ run_dada2 <- function(samples, lib.type) {
   filt.dir <- file.path(out.dir, "filtered")
   dir.create(filt.dir, recursive = TRUE, showWarnings = FALSE)
   
+  # Sort sample names so they stay aligned with the sorted file paths below.
+  # (Previously only the paths were sorted, which mislabeled every sample.)
+  samples <- sort(samples)
   fnFs <- sort(file.path(path.fastq, paste0(samples, "_1.fastq.gz")))
   fnRs <- sort(file.path(path.fastq, paste0(samples, "_2.fastq.gz")))
   

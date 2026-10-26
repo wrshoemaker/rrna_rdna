@@ -489,8 +489,10 @@ def load_seqtab(filepath):
 
 def load_count_data():
 
-    mat1, asvs1, samples1 = load_seqtab('%sdada2/DNA/seqtab_nochim_DNA.txt' % config.data_directory)
-    mat2, asvs2, samples2 = load_seqtab('%sdada2/RNA/seqtab_nochim_RNA.txt' % config.data_directory)
+    # *_relabeled.txt: sample labels corrected by fix_seqtab_labels.py (the original
+    # seqtab_nochim_*.txt files carry permuted sample names from a dada2.R bug)
+    mat1, asvs1, samples1 = load_seqtab('%sdada2/DNA/seqtab_nochim_DNA_relabeled.txt' % config.data_directory)
+    mat2, asvs2, samples2 = load_seqtab('%sdada2/RNA/seqtab_nochim_RNA_relabeled.txt' % config.data_directory)
 
     # ordered union
     asv_names = list(dict.fromkeys(asvs1 + asvs2))
