@@ -1,0 +1,32 @@
+% Fig. 3a: model schematic. Compile with xelatex; rasterize with: pdftoppm -png -r 600 -singlefile fig3a_model.pdf fig3a_model
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath,xcolor,tikz}
+\usepackage{mathspec}
+\setmainfont{DejaVu Sans}
+\setmathsfont(Digits,Latin,Greek)[Scale=1]{DejaVu Sans}
+\setmathrm{DejaVu Sans}
+\definecolor{rrna}{HTML}{FF6347}
+\definecolor{rdna}{HTML}{87CEEB}
+\renewcommand{\phi}{\text{\itshape ϕ}}
+\renewcommand{\varepsilon}{\text{\itshape ε}}
+\newcommand{\R}{\textcolor{rrna}{\mathrm{rRNA}}}
+\newcommand{\D}{\textcolor{rdna}{\mathrm{rDNA}}}
+\begin{document}
+\fontsize{7.5}{10}\selectfont
+\begin{minipage}{5.0cm}
+\centering
+$e^{c^{\R}(t)} \sim \mathrm{Gamma}\big(K^{\R}(t),\, \sigma^{\R}\big)$\\[11pt]
+$e^{c^{\D}(t)} \sim \mathrm{Gamma}\big(K^{\D}(t),\, \sigma^{\D}\big)$\\[7pt]
+{\fontsize{6}{7}\selectfont\color[gray]{0.3} oscillating $K(t)$ with phase $\psi$ (Fig.~1c)}\\[16pt]
+$\phi(t) \equiv c^{\R}(t) - c^{\D}(t)$\\[11pt]
+$\varepsilon(t) \equiv c(t) - \ln K(t)$\\[11pt]
+$\xi(t) \equiv \varepsilon^{\R}(t) - \varepsilon^{\D}(t)$\\[26pt]
+\raggedright
+\tikz[baseline=-0.6ex]\draw[line width=1.3pt, dash pattern=on 1.2pt off 1.6pt] (0,0) -- (0.7,0);\ \ Independent\\[7pt]
+\hspace*{0.3cm}$\psi^{\R},\ \psi^{\D} \sim \mathrm{Uniform}[-\pi,\pi)$\\[7pt]
+\hspace*{0.3cm}$\mathrm{corr}\big(\varepsilon^{\R}, \varepsilon^{\D}\big) = 0$\\[20pt]
+\tikz[baseline=-0.6ex]\draw[line width=1.3pt] (0,0) -- (0.7,0);\ \ Correlated\\[7pt]
+\hspace*{0.3cm}$\Delta\psi = \psi^{\R} - \psi^{\D}$ as fitted\\[7pt]
+\hspace*{0.3cm}$\mathrm{corr}\big(\varepsilon^{\R}, \varepsilon^{\D}\big) = \hat{r}$
+\end{minipage}
+\end{document}

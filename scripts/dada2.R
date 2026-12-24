@@ -2,7 +2,8 @@
 #library("devtools")
 #devtools::install_github("benjjneb/dada2", ref="v1.26") # change the ref argument to get other versions
 
-library(dada2); packageVersion("dada2")
+library(dada2)
+packageVersion("dada2")
 
 
 

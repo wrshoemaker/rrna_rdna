@@ -2,3 +2,21 @@
 data/old/
 .RData
 .Rhistory
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# files set aside for deletion, and backups made while revising the code
+analysis/_to_delete/
+scripts/revision/_pre_style_backup/
+
+# scratch and superseded outputs (not read by any script)
+data/_check_*.jsonl
+data/*_old.jsonl
+data/revision_detectability.jsonl
+data/revision_lag_detectability_shared_whitenoise.jsonl
+
+# LaTeX build files of the figure-panel sources
+scripts/*.aux
+scripts/*.log

@@ -1,0 +1,46 @@
+trophic axis = PC1 of dissolved_oxygen secchi_depth doc 
+loadings:
+dissolved_oxygen     secchi_depth              doc 
+            0.73            -0.66            -0.18 
+variance explained by PC1: 0.457 
+correlation of trophic axis with: water_temp -0.43 | day_of_year (cos) 0.37 | (sin) 0.25 
+
+ Model T (trophic + season + trend) : worst-case concurvity for ASV_001
+                       para         s(trophic):dtypedna 
+                       0.67                        0.83 
+        s(trophic):dtyperna     s(trophic):dtyperna_dna 
+                       0.83                        0.83 
+    s(day_of_year):dtypedna     s(day_of_year):dtyperna 
+                       1.00                        1.00 
+s(day_of_year):dtyperna_dna            s(days):dtypedna 
+                       1.00                        1.00 
+           s(days):dtyperna        s(days):dtyperna_dna 
+                       1.00                        1.00 
+
+ Model T (trophic + season + trend) 
+ predictor     comparison median_diff scaled_diff    p_raw     p_bh
+   trophic rna_dna_vs_dna    -0.21617     -1.1943 9.54e-07 1.91e-06
+   trophic     rna_vs_dna     0.00879      0.0485 7.33e-01 7.33e-01
+
+ Model TT (trophic + temperature + season + trend) : worst-case concurvity for ASV_001
+                       para         s(trophic):dtypedna 
+                       0.67                        0.84 
+        s(trophic):dtyperna     s(trophic):dtyperna_dna 
+                       0.84                        0.84 
+     s(water_temp):dtypedna      s(water_temp):dtyperna 
+                       0.99                        0.99 
+ s(water_temp):dtyperna_dna     s(day_of_year):dtypedna 
+                       0.99                        1.00 
+    s(day_of_year):dtyperna s(day_of_year):dtyperna_dna 
+                       1.00                        1.00 
+           s(days):dtypedna            s(days):dtyperna 
+                       1.00                        1.00 
+       s(days):dtyperna_dna 
+                       1.00 
+
+ Model TT (trophic + temperature + season + trend) 
+  predictor     comparison median_diff scaled_diff    p_raw     p_bh
+    trophic rna_dna_vs_dna    -0.19600     -1.1799 9.54e-07 3.81e-06
+ water_temp rna_dna_vs_dna    -0.04455     -0.9015 2.86e-06 5.72e-06
+    trophic     rna_vs_dna    -0.00787     -0.0474 8.38e-01 8.38e-01
+ water_temp     rna_vs_dna     0.00982      0.1986 1.75e-02 2.34e-02

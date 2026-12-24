@@ -1,4 +1,5 @@
-
+# Phylogenetic signal (Blomberg's K) in the per-ASV GAM sensitivity differences, to check whether the across-ASV
+# Wilcoxon tests need a phylogenetic correction; PGLS for comparison.
 rm(list = ls())
 getwd()
 setwd("~/GitHub/rrna_rdna/")

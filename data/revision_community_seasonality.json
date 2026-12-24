@@ -1,0 +1,33 @@
+{
+ "n_series": 42,
+ "n_p05": 17,
+ "fisher_p": 1.3114890617625401e-11,
+ "cauchy_p": 0.025532133860942708,
+ "simes_p": 0.06293706293706294,
+ "cauchy_p_DNA": 0.021976837839904374,
+ "cauchy_p_RNA": 0.03045556375609253,
+ "n_sim_per_series": 200,
+ "annual_obs": 29,
+ "annual_null_mean": 7.380000000000001,
+ "annual_null_p": 1.5558374382783277e-13,
+ "annual_null_frac_median": 0.18,
+ "annual_obs_DNA": 14,
+ "annual_null_mean_DNA": 3.7800000000000002,
+ "annual_null_p_DNA": 9.749289661634005e-07,
+ "annual_obs_RNA": 15,
+ "annual_null_mean_RNA": 3.5999999999999996,
+ "annual_null_p_RNA": 4.1319526729228614e-08,
+ "semiannual_obs": 11,
+ "semiannual_null_mean": 9.520000000000001,
+ "semiannual_null_p": 0.34782623581381117,
+ "asv_annual_both_obs": 14,
+ "asv_annual_both_null_mean": 0.68015,
+ "asv_annual_both_null_p": 4.369800942791313e-17,
+ "null_tau_quantiles": [
+  86.06681479948111,
+  143.34363587884326,
+  229.2437738504509,
+  365.24636701086797,
+  550.0
+ ]
+}

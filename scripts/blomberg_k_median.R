@@ -1,4 +1,4 @@
-
+# As blomberg_k.R, for the significant predictors only, with an interpretation column per predictor.
 rm(list = ls())
 getwd()
 setwd("~/GitHub/rrna_rdna/")

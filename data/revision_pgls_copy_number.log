@@ -1,0 +1,27 @@
+pruned tree: ((ASV4:1e-06,(ASV7:1e-06,(ASV15:0.032587,(ASV18:0.027003,ASV10:0.11406):0.21863):1e-06):0.016015):0.48819,(ASV9:2e-06,ASV11:0.041778):0.351194); 
+
+phylogenetic signal of each trait alone (intercept-only, full covariance):
+  phi             ML lambda 0.98; LR vs lambda = 0: 8.22, P = 0.002 (boundary, halved)
+  ln copy number  ML lambda 1.00; LR vs lambda = 0: 5.58, P = 0.009 (boundary, halved)
+
+regression, full Brownian covariance (standard PGLS):
+      lam  slope     se      P      ll
+[1,] 0.00 1.7705 0.3408 0.0035 -2.0936
+[2,] 0.25 1.6086 0.3805 0.0083 -2.3402
+[3,] 0.50 1.4469 0.4168 0.0178 -2.5812
+[4,] 0.75 1.2255 0.4691 0.0475 -2.9460
+[5,] 0.90 0.9566 0.5314 0.1318 -3.3245
+[6,] 1.00 0.3184 0.7391 0.6845 -4.7235
+ML lambda 0.00 (95% profile CI 0.00-0.98); slope 1.77 (SE 0.34), P = 0.0035
+LR vs lambda = 0: -0.00; vs lambda = 1 (Brownian): 5.26, P = 0.022
+
+homoscedastic variant (correlation matrix):
+      lam  slope     se      P      ll
+[1,] 0.00 1.6459 0.3885 0.0082 -2.6456
+[2,] 0.25 1.4740 0.4206 0.0172 -2.8677
+[3,] 0.50 1.3010 0.4501 0.0342 -3.0724
+[4,] 0.75 1.0644 0.4924 0.0830 -3.3640
+[5,] 0.90 0.7866 0.5402 0.2052 -3.6314
+[6,] 1.00 0.1821 0.7084 0.8073 -4.7242
+ML lambda 0.00 (95% profile CI 0.00-0.99); slope 1.65 (SE 0.39), P = 0.0082
+LR vs lambda = 0: -0.00; vs lambda = 1 (Brownian): 4.16, P = 0.041

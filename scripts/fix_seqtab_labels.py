@@ -20,19 +20,21 @@ Writes, for DNA and RNA:
   data/dada2/<TYPE>/sample_label_map_<TYPE>.tsv   (wrong_label -> true_run)
 Originals are left untouched.
 """
+
 import csv
 import os
 import sys
 
-data_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+data_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 
 
-library_name = {r['Run']: r['LibraryName'] for r in
-                csv.DictReader(open(os.path.join(data_dir, 'sra_metadata_annotated.csv')))}
+library_name = {
+    r['Run']: r['LibraryName'] for r in csv.DictReader(open(os.path.join(data_dir, 'sra_metadata_annotated.csv')))
+}
 
 
 def read_rows(path):
+    """Read a tab-separated table, skipping the header line; returns a list of rows split on tabs."""
     lines = open(path).read().splitlines()[1:]
     return [l.split('\t') for l in lines if l.strip()]
 
@@ -42,8 +44,10 @@ for lib in ['DNA', 'RNA']:
     ft = read_rows(os.path.join(d, 'filter_trim_summary.txt'))
     tr = read_rows(os.path.join(d, 'read_tracking.txt'))
     if len(ft) != len(tr):
-        sys.exit('%s: row counts differ (%d vs %d); a sample was dropped after '
-                 'filtering, so rows cannot be aligned by position' % (lib, len(ft), len(tr)))
+        sys.exit(
+            '%s: row counts differ (%d vs %d); a sample was dropped after '
+            'filtering, so rows cannot be aligned by position' % (lib, len(ft), len(tr))
+        )
 
     mapping = {}
     for f, t in zip(ft, tr):

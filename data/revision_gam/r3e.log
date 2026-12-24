@@ -1,0 +1,42 @@
+ASV_001 done
+ASV_002 done
+ASV_003 done
+ASV_004 done
+ASV_005 done
+ASV_006 done
+ASV_007 done
+ASV_008 done
+ASV_009 done
+ASV_010 done
+ASV_011 done
+ASV_012 done
+ASV_013 done
+ASV_014 done
+ASV_015 done
+ASV_016 done
+ASV_017 done
+ASV_018 done
+ASV_019 done
+ASV_020 done
+ASV_021 done
+
+residual correlation rRNA-rDNA: median 0.83 (range 0.65 to 0.94); residual SD rRNA/rDNA ratio median 1.02
+             predictor     comparison median_diff scaled_diff    p_raw    p_bh
+      dissolved_oxygen rna_dna_vs_dna    -0.01612    -0.29151 0.005542 0.02826
+                   doc rna_dna_vs_dna    -0.04075    -0.40930 0.026331 0.04740
+                    ph rna_dna_vs_dna    -0.06693    -0.22121 0.000293 0.00264
+              salinity rna_dna_vs_dna    -2.74955    -0.53530 0.012691 0.03509
+          secchi_depth rna_dna_vs_dna    -0.16005    -1.18658 0.017547 0.03509
+ specific_conductivity rna_dna_vs_dna    -1.31028    -0.36454 0.017547 0.03509
+        total_nitrogen rna_dna_vs_dna    -0.25625    -0.84615 0.000105 0.00189
+      total_phosphorus rna_dna_vs_dna     0.00128     0.23748 0.088799 0.13320
+            water_temp rna_dna_vs_dna    -0.01586    -0.48806 0.015780 0.03509
+      dissolved_oxygen     rna_vs_dna     0.00974     0.17619 0.006281 0.02826
+                   doc     rna_vs_dna    -0.01292    -0.12974 0.811678 0.81168
+                    ph     rna_vs_dna    -0.01172    -0.03872 0.733470 0.77662
+              salinity     rna_vs_dna     0.02798     0.00545 0.494802 0.55665
+          secchi_depth     rna_vs_dna     0.02403     0.17818 0.119342 0.16524
+ specific_conductivity     rna_vs_dna     0.45463     0.12648 0.303816 0.39062
+        total_nitrogen     rna_vs_dna    -0.07828    -0.25849 0.082195 0.13320
+      total_phosphorus     rna_vs_dna    -0.00045    -0.08363 0.355416 0.42650
+            water_temp     rna_vs_dna     0.01264     0.38894 0.014166 0.03509

@@ -1,0 +1,82 @@
+shift 0 done
+shift 5 done
+shift 8 done
+shift 11 done
+shift 14 done
+shift 17 done
+shift 20 done
+shift 23 done
+shift 26 done
+shift 29 done
+shift 32 done
+shift 35 done
+shift 38 done
+shift 41 done
+shift 44 done
+shift 47 done
+shift 50 done
+shift 53 done
+shift 56 done
+shift 59 done
+shift 62 done
+shift 64 done
+shift 67 done
+shift 70 done
+shift 73 done
+shift 76 done
+shift 79 done
+shift 82 done
+shift 85 done
+shift 88 done
+shift 91 done
+shift 94 done
+shift 97 done
+shift 100 done
+shift 103 done
+shift 106 done
+shift 109 done
+shift 112 done
+shift 115 done
+shift 118 done
+
+null: 39 environmental shifts (5..118 samples); P = (1 + #null >= obs) / (1 + n) for sensitivities, (1 + #null <= obs) / (1 + n) for contrasts
+             predictor dna_obs dna_null dna_p rna_obs rna_null rna_p ratio_obs
+            water_temp  0.0617  0.04478 0.050 0.06940  0.04529 0.050   0.01287
+ specific_conductivity  3.1729  2.64862 0.275 2.19944  2.92290 0.825   1.03170
+              salinity  3.8390  4.95203 0.850 5.02311  5.38228 0.600   1.89739
+        total_nitrogen  0.7603  0.40050 0.025 0.67994  0.47714 0.100   0.18511
+      total_phosphorus  0.0046  0.00365 0.175 0.00444  0.00406 0.425   0.00298
+                   doc  0.1695  0.16298 0.475 0.21913  0.19867 0.325   0.05532
+          secchi_depth  0.2509  0.14932 0.050 0.30597  0.15911 0.025   0.06415
+                    ph  0.3597  0.28155 0.175 0.42895  0.29902 0.100   0.13245
+      dissolved_oxygen  0.0634  0.05590 0.375 0.06912  0.06279 0.350   0.01662
+ ratio_null ratio_p ratio_minus_dna_obs ratio_minus_dna_null
+    0.00946   0.200              -0.716               -0.812
+    0.78371   0.275              -0.492               -0.496
+    1.60057   0.350              -0.335               -0.514
+    0.15261   0.350              -0.885               -0.559
+    0.00177   0.125              -0.215               -0.377
+    0.06252   0.650              -0.392               -0.498
+    0.06682   0.600              -1.099               -0.436
+    0.07878   0.050              -0.593               -0.570
+    0.01499   0.350              -0.854               -0.751
+ ratio_minus_dna_p_lower rna_minus_dna_obs rna_minus_dna_null
+                   0.750          0.026158             0.0380
+                   0.550          0.095833             0.0214
+                   0.725          0.142750             0.0258
+                   0.100          0.062203             0.0888
+                   0.750          0.193290             0.0737
+                   0.725         -0.000179             0.0377
+                   0.050          0.171150             0.0255
+                   0.475         -0.013623             0.0272
+                   0.300          0.094632            -0.0144
+ rna_minus_dna_p_upper
+                 0.550
+                 0.250
+                 0.225
+                 0.575
+                 0.375
+                 0.625
+                 0.175
+                 0.675
+                 0.250
